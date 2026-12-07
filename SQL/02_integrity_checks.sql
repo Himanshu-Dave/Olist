@@ -76,7 +76,7 @@ WHERE NOT EXISTS(
 SELECT 1 FROM product_category_name_translation pc
 WHERE pc.product_category_name = p.product_category_name
 ) AND p.product_category_name IS NOT NULL;
---result: 2 categories, "namely pc_gamer" and "portateis_cozinha_e_preparadores_de_alimentos"
+--result: 2 categories, namely "pc_gamer" and "portateis_cozinha_e_preparadores_de_alimentos"
 
 --order without payments
 SELECT 
@@ -87,7 +87,7 @@ SELECT 1
 FROM order_payments op
 WHERE op.order_id = o.order_id
 );
---result: 1 order
+--result: 1 order, status - delivered
 
 --order without items
 SELECT 
@@ -100,7 +100,7 @@ WHERE NOT EXISTS(
         WHERE oi.order_id = o.order_id
     )
 GROUP BY o.order_status
-ORDER BY orders_without_items DESC
+ORDER BY orders_without_items DESC;
 --result: 775 orders, most belong to unavailable status followed by canceled
 
 --Order without reviews
@@ -115,7 +115,7 @@ WHERE NOT EXISTS(
 )
 GROUP BY o.order_status
 ORDER BY orders_without_reviews DESC;
-;
+
 --result: 768 orders,most belong to delivered category followed by shipped.
 
 --checking uniquness of composite keys
@@ -167,7 +167,7 @@ FROM orders;
 SELECT COUNT(*)
 FROM products 
 WHERE product_category_name IS NULL;
---result: 610 such categories where category name is null
+--result: 610 products have a NULL category
 
 
 --Finding difference in no. of people and customer id  
@@ -187,4 +187,4 @@ FROM (
     GROUP BY customer_unique_id
     HAVING COUNT(*) > 1
 )t;
---result: 2997 repeated orders
+--result: 2997 customers ordered more than once.
