@@ -94,11 +94,11 @@ FROM(
 
 
 SELECT
-    COUNT(order_id) as Multi_reviw_orders
+    COUNT(order_id) as Multi_item_orders
 FROM(
         SELECT 
         o.order_id,
-        COUNT(order_item_id) as reviews
+        COUNT(order_item_id) as items
         FROM orders o
         LEFT JOIN order_items oi
 	        ON oi.order_id = o.order_id
@@ -108,11 +108,11 @@ FROM(
 --result - 9803 
 
 SELECT
-    COUNT(order_id) as Multi_reviw_orders
+    COUNT(order_id) as Multi_payment_orders
 FROM(
         SELECT 
         o.order_id,
-        COUNT(payment_sequential) as reviews
+        COUNT(payment_sequential) as payments
         FROM orders o
         LEFT JOIN order_payments op
 	        ON op.order_id = o.order_id

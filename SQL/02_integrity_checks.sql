@@ -1,3 +1,4 @@
+--Integrity check
 -- items whose order doesn't exist
 SELECT 
 COUNT(*)
@@ -87,7 +88,7 @@ SELECT 1
 FROM order_payments op
 WHERE op.order_id = o.order_id
 );
---result: 1 order, status - delivered
+--result: 1 order, status -> delivered
 
 --order without items
 SELECT 
