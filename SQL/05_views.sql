@@ -168,9 +168,62 @@ SELECT COUNT(*) FROM vw_order_clean WHERE approval_to_carrier < 0 OR carrier_to_
 -- result: 0, correct.
 
 
+--5th
+--vw_products_en
+--one row per product (all 32951 products kept)
+--products LEFT JOIN product_category_name_translation
+--category_en = English name; if no translation, the Portuguese name (2 categories),
+--if the category is NULL, 'unknown' (610 products)
+
+GO
+CREATE OR ALTER VIEW vw_products_en
+AS
+SELECT
+    p.product_id,
+    p.product_category_name AS category_pt,
+    COALESCE(t.product_category_name_english,p.product_category_name,'unknown') AS category_en,
+    p.product_photos_qty,
+    p.product_weight_g,
+    p.product_length_cm,
+    p.product_height_cm,
+    p.product_width_cm
+FROM products p
+LEFT JOIN product_category_name_translation t
+    ON t.product_category_name = p.product_category_name
+GO
+
+
+--Tests
+SELECT COUNT(*) AS rows_in_view, COUNT(DISTINCT product_id) AS distinct_products
+FROM vw_products_en;
+--result: 32951 and 32951, correct.
+
+SELECT COUNT(*) FROM vw_products_en WHERE category_en IS NULL;
+--result: 0, correct.
+
+SELECT COUNT(*) FROM vw_products_en WHERE category_en = 'unknown';
+--result: 610, correct.
+
+SELECT DISTINCT category_pt, category_en
+FROM vw_products_en
+WHERE category_pt IN ('pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos');
+--result: 2 rows, each with the Portuguese name in both columns, correct.
 
 
 
+
+--								SUMMARY OF VIEWS
+--vw_order_review    | one row per order (latest review)        | 98673 rows
+--vw_order_revenue   | one row per order, orders with items only   | 98666 rows
+--vw_order_payments  | one row per order, orders with payments only | 99440 rows
+--vw_order_clean     | one row per delivered order, with dates     | 96470 rows
+--vw_products_en     | one row per product, English category name | 32951 rows
+
+--Always join these on order_id (or product_id). Each has one row per key, so joins do not multiply rows.
+--Not built: geolocation view. No question needs coordinates; the table must be aggregated
+--to one row per zip prefix before any join (saw in 03_grain_checks.sql).
+--order_totals (derived table from the grain check) is dropped; the reconciliation
+--results are recorded in 03_grain_checks.sql.
 
 
 
