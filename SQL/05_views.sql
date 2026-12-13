@@ -118,7 +118,7 @@ WHERE primary_payment_type IS NULL;
 --Columns would be order_id, customer_id, those five timestamps, delayed days (gap between estimated and delivered time, possitive means it was late),
 --delivery days (time from purchase to customer delivery), is_late (1 if it delivered after estimated date else 0)
 --Stage durations: purchase to approval, approval to carrier, carrier to customer,has_date_anomaly: 1 for the orders that break rule 4.2 or 4.3 in data checks.
-
+--delivery_days and delayed_days are calendar day differences (both timestamps converted to dates)
 GO
 CREATE OR ALTER VIEW vw_order_clean
 AS
@@ -210,6 +210,9 @@ WHERE category_pt IN ('pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos
 --result: 2 rows, each with the Portuguese name in both columns, correct.
 
 
+
+
+DROP TABLE IF EXISTS order_totals;
 
 
 --								SUMMARY OF VIEWS
