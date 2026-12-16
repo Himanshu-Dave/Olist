@@ -49,7 +49,7 @@ result
 -- result: 2016 has orders only in Sep (4), Oct (324) and Dec (1), nothing in Nov.
 --         2018 has 16 orders in Sep and 4 in Oct, so the data effectively ends in Aug 2018.
 -- meaning: trend analysis uses Feb 2017 to Aug 2018 (19 months). 2016 and Sep-Oct 2018 are excluded.
---          Seasonality (2017 vs 2018) can only be compared for Jan-Aug. Nov 2017 is the highest month
+--          Seasonality (2017 vs 2018) can only be compared for Feb-Aug. Nov 2017 is the highest month
 --          (7544), but with no Nov 2018 in the data it can't be called a repeating pattern.
 -- note: Jan 2017 (800) is low
 */

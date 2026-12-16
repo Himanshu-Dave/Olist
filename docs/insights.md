@@ -1,0 +1,1 @@
+Q1: Orders and revenue grew rapidly through 2017 (Feb to Aug: orders +154%, revenue +138%), peaked in Nov 2017 (7,288 orders), and growth flattened by 2018 (Feb to Aug: orders -3%, revenue +2%). Seasonality can't be separated from growth in 19 months.
